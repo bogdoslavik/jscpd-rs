@@ -1,15 +1,15 @@
 # Compatibility Baseline
 
-Baseline date: 2026-06-03.
+Baseline date: 2026-06-04.
 
 Latest known-good full release gate:
 `FULL=1 PUBLIC=1 scripts/release-gate.sh`
-passed on 2026-06-03 as part of
+passed on 2026-06-04 as part of
 `scripts/prepublish-check.sh`.
 
 Latest known-good public release gate:
 `PUBLIC=1 PUBLIC_RUNS=3 scripts/release-gate.sh`
-passed on 2026-06-03 as part of
+passed on 2026-06-04 as part of
 `scripts/prepublish-check.sh`.
 
 Default gate:
@@ -192,7 +192,7 @@ dispatch exposes
 pre-release full matrix, public benchmark, and release-candidate gates.
 
 Latest local prepublish check: `scripts/prepublish-check.sh` passed on
-2026-06-03, covering
+2026-06-04, covering
 `cargo clippy --all-targets -- -D warnings`, the default release gate, the full
 coverage matrix, the public benchmark/coverage suite, package/install
 verification, crate/tag availability checks, npm package/name/npx verification,
@@ -205,8 +205,8 @@ edits so package/dry-run evidence matches the exact package contents being
 tagged.
 
 Latest GitHub Actions publication gate:
-GitHub Release `v0.1.9` passed on 2026-06-03 at commit `68eb0ba`:
-https://github.com/vv-bogdanov/jscpd-rs/actions/runs/26866531012
+GitHub Release `v0.1.12` passed on 2026-06-04 at commit `d6b599be66202fea3766c08149090f57ff1a778`:
+https://github.com/vv-bogdanov/jscpd-rs/actions/runs/26891744372
 
 That workflow ran the sharded release-candidate gate, then published crates.io,
 all configured npm prebuilt platform packages, and the main npm package through
@@ -397,7 +397,7 @@ Recorded public benchmark baseline:
 - Pug and HAML mirror Prism's multiline block behavior for fixture parity:
   `pug` keeps non-`script` dot blocks as one token, and `haml` keeps silent
   comment blocks as one token. The overextended upstream report ranges remain
-  listed in `docs/upstream-bugs.md`.
+  listed in `docs/internal/upstream-bugs.md`.
 - Non-native generic formats use coarse whitespace tokenization; weak mode
   strips best-effort common comment spans, including `#`, `//`, `/* */`,
   `<!-- -->`, SQL-style `--`, and Lisp/INI-style `;` comments where those
@@ -505,7 +505,7 @@ Recorded public benchmark baseline:
   loading of external reporter packages is not implemented yet.
 - `reportersOptions.badge` supports the upstream-style `subject`, `status`,
   `color`, and `path` overrides for the built-in badge reporter.
-- Known upstream bug candidates are tracked in `docs/upstream-bugs.md`.
+- Known upstream bug candidates are tracked in `docs/internal/upstream-bugs.md`.
 
 ## Benchmark Sanity
 

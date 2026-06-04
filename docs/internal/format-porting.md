@@ -28,7 +28,7 @@ duplicate fragments on their fixtures.
 - `src/detector.rs`: clone detection; do not change for ordinary format work.
 - `scripts/check-format.sh`: one-format smoke/compat checks.
 - `scripts/compat.sh`: Rust vs upstream report comparison.
-- `docs/compat-baseline.md`: current compatibility claims and known deltas.
+- `docs/internal/compat-baseline.md`: current compatibility claims and known deltas.
 
 ## Minimal Format Task
 

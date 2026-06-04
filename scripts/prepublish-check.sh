@@ -100,13 +100,13 @@ for package_name in "${npm_package_names[@]}"; do
 done
 
 section "benchmark docs consistency"
-benchmark_source="docs/compat-baseline.md"
+benchmark_source="docs/internal/compat-baseline.md"
 benchmark_cases=(react next prometheus)
 benchmark_docs=(
   "README.md"
-  "docs/compat-baseline.md"
-  "docs/public-benchmark-suite.md"
-  "docs/release-checklist.md"
+  "docs/internal/compat-baseline.md"
+  "docs/internal/public-benchmark-suite.md"
+  "docs/internal/release-checklist.md"
   "CHANGELOG.md"
 )
 for case in "${benchmark_cases[@]}"; do

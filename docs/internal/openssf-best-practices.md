@@ -6,9 +6,6 @@
 The project reached the OpenSSF Best Practices Passing level on 2026-06-03:
 <https://www.bestpractices.dev/en/projects/13086/passing>.
 
-The README badge is intentionally not shown yet. Add it only after a maintainer
-decides the public badge should be displayed.
-
 Use this evidence when filling the project profile:
 
 - Public source repository: <https://github.com/vv-bogdanov/jscpd-rs>
@@ -70,6 +67,6 @@ Recommended evidence URLs:
 - User-facing interface documentation:
   <https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/user-guide.md>
 - Release checklist and gate evidence:
-  <https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/release-checklist.md>
+  <https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/internal/release-checklist.md>
 - GitHub Actions workflows:
   <https://github.com/vv-bogdanov/jscpd-rs/tree/main/.github/workflows>

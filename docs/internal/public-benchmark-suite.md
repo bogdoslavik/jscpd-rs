@@ -54,7 +54,7 @@ lowering that threshold requires an explicit release decision.
 When `CHECK_COMPAT=1` is enabled, the suite runs the same coverage-first report
 comparison used by the fixture gates. `react`, `next`, and `prometheus` include
 narrow allowlists for upstream overextended ranges documented in
-`docs/upstream-bugs.md`; those entries are printed as ignored line-coverage
+`docs/internal/upstream-bugs.md`; those entries are printed as ignored line-coverage
 exceptions in the comparison output. New public benchmark misses should be fixed
 or documented before they are added to this allowlist.
 
@@ -82,4 +82,4 @@ comparison. Keep it behind an explicit `CASES=vscode` run until we decide on a
 separate slow-suite policy.
 
 Before publication, rerun the suite on the selected cases and copy the measured
-averages into `docs/compat-baseline.md` or release notes with commit hashes.
+averages into `docs/internal/compat-baseline.md` or release notes with commit hashes.

@@ -2,7 +2,7 @@
 
 This checklist is the publication runbook for Rust releases.
 Policy decisions live in `docs/release-decisions.md`; current evidence lives in
-`docs/compat-baseline.md` and `docs/release-readiness.md`.
+`docs/internal/compat-baseline.md` and `docs/internal/release-readiness.md`.
 
 ## Current Release Candidate Evidence
 
@@ -32,8 +32,8 @@ push
 ```
 
 Latest known-good release-publish workflow before this checklist refresh:
-GitHub Release `v0.1.9` passed on 2026-06-03 at commit `68eb0ba`:
-https://github.com/vv-bogdanov/jscpd-rs/actions/runs/26866531012
+GitHub Release `v0.1.12` passed on 2026-06-04 at commit `d6b599be66202fea3766c08149090f57ff1a778`:
+https://github.com/vv-bogdanov/jscpd-rs/actions/runs/26891744372
 
 CI timing snapshot after the first cache/timing pass, from cold GitHub Actions
 run `26710415211` on commit `7bdf12f`:
@@ -95,8 +95,8 @@ Before publishing, all of these must be true:
   documentation cannot silently regress.
 - `cargo publish --dry-run --locked` passes for the exact package manifest and
   include list being published.
-- `README.md`, `docs/compat-baseline.md`, and
-  `docs/public-benchmark-suite.md` contain the same recorded public benchmark
+- `README.md`, `docs/internal/compat-baseline.md`, and
+  `docs/internal/public-benchmark-suite.md` contain the same recorded public benchmark
   numbers.
 - After npm publication, `node scripts/socket-package-check.mjs` passes against
   the main npm package and every optional prebuilt platform package. The gate
@@ -113,7 +113,7 @@ Before publishing, all of these must be true:
 - For npm publication, every configured prebuilt optional package is published
   before the main `jscpd-rs` package; target-only reruns use
   `publish_main=false`.
-- `docs/upstream-bugs.md` contains concrete repro commands for upstream issues
+- `docs/internal/upstream-bugs.md` contains concrete repro commands for upstream issues
   we plan to file.
 - `CHANGELOG.md` contains the exact release notes for the version being tagged.
 
@@ -131,7 +131,7 @@ Treat these as release scope:
   `badge`.
 - Native file discovery, format registry, JS/TS/JSX/TSX tokenization, generic
   long-tail tokenization, blame, native API, and native server endpoints listed
-  in `docs/release-readiness.md`.
+  in `docs/internal/release-readiness.md`.
 
 ## Intentional 0.x Deviations
 
@@ -206,7 +206,7 @@ Track these after the current release:
   it.
 - Tighten MCP Streamable HTTP SDK edge cases if real MCP clients require them.
 - Promote long-tail tokenizers only from concrete missed-coverage evidence.
-- File upstream bug reports from `docs/upstream-bugs.md`.
+- File upstream bug reports from `docs/internal/upstream-bugs.md`.
 
 ## Automated GitHub Release Publishing
 

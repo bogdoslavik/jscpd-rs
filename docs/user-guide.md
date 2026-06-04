@@ -313,5 +313,5 @@ Intentional 0.x limits:
 - HTML output is self-contained and practically compatible, not pixel-perfect;
 - the Rust crate exposes a native Rust API, not the upstream JavaScript API.
 
-See `docs/release-decisions.md` and `docs/compat-baseline.md` for the current
+See `docs/release-decisions.md` and `docs/internal/compat-baseline.md` for the current
 release policy and compatibility evidence.

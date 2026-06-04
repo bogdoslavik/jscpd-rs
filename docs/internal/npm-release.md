@@ -149,4 +149,4 @@ revoke the token.
 After Trusted Publishing is verified, revoke temporary npm tokens and consider
 setting the npm package publishing access to disallow traditional tokens. The
 full GitHub Release publishing flow, including crates.io publishing, is tracked
-in `docs/release-checklist.md`.
+in `docs/internal/release-checklist.md`.

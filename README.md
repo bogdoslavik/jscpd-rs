@@ -10,6 +10,12 @@ quality gates.
 console, JSON, SARIF, HTML, XML, CSV, Markdown, badge, and Xcode reports, and
 can fail a build when duplication crosses a configured threshold.
 
+If you are not using `jscpd` today: this is a duplicate-code detector.
+It flags repeated source code fragments across files, highlights where they occur,
+and gives CI a machine-checkable signal when duplication gets too high.
+That is useful for reducing review load and preventing silent code quality drift in
+large repositories.
+
 It is a native Rust implementation of the common
 [`jscpd`](https://github.com/kucherenko/jscpd) command-line workflow:
 upstream-style CLI flags, `.jscpd.json` and `package.json#jscpd`
@@ -351,7 +357,7 @@ Black-box behavior tests that exercise the public API live in `tests/`. Small
 private-helper tests stay next to the module they protect.
 
 Known upstream bug candidates and intentional compatibility exceptions are
-tracked in [docs/upstream-bugs.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/upstream-bugs.md).
+tracked in [docs/internal/upstream-bugs.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/internal/upstream-bugs.md).
 
 ## Release Gates
 
@@ -394,11 +400,11 @@ benchmark suite before a release, or set `release_candidate=true` to run the
 full release-candidate gate in CI.
 
 See
-[docs/compat-baseline.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/compat-baseline.md)
+[docs/internal/compat-baseline.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/internal/compat-baseline.md)
 for the current gate baseline,
-[docs/release-readiness.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/release-readiness.md)
+[docs/internal/release-readiness.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/internal/release-readiness.md)
 for component status, and
-[docs/release-checklist.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/release-checklist.md)
+[docs/internal/release-checklist.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/internal/release-checklist.md)
 for the publication checklist. Release notes are in
 [CHANGELOG.md](CHANGELOG.md), and approved 0.x compatibility decisions are in
 [docs/release-decisions.md](https://github.com/vv-bogdanov/jscpd-rs/blob/main/docs/release-decisions.md).

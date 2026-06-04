@@ -1,5 +1,7 @@
 # Release Decisions
 
+> Maintainer-only document.
+
 Approved on 2026-05-30.
 
 These decisions define the 0.x release direction. They can change only when a
@@ -64,7 +66,7 @@ choice insufficient.
 - Mirror upstream behavior when it is visible, common, and covered by tests.
 - Crash-only Commander edge cases are documented first and mirrored only if a
   release gate or user workflow makes exact behavior necessary.
-- Keep upstream bug candidates in `docs/upstream-bugs.md` so we can file them
+- Keep upstream bug candidates in `docs/internal/upstream-bugs.md` so we can file them
   later with concrete repro commands.
 
 ## Blame
@@ -100,7 +102,7 @@ the user explicitly approved these tradeoffs on 2026-05-30.
 - Extra Rust findings: acceptable while compatibility converges. The release
   blocker is missing upstream duplicated line coverage, not 1:1 pair identity.
 - Node/Commander quirks: mirror visible behavior only when covered by gates.
-  Document crash-only or incidental quirks in `docs/upstream-bugs.md`.
+  Document crash-only or incidental quirks in `docs/internal/upstream-bugs.md`.
 - HTML reporter: keep self-contained and practically compatible. Pixel-perfect
   parity is not a 0.x release blocker.
 - Persistent cache/store backends: postpone until benchmark data shows the

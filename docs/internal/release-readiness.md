@@ -1,6 +1,6 @@
 # Release Readiness
 
-Last updated: 2026-06-03.
+Last updated: 2026-06-04.
 
 This is the working component checklist for the current release line. The
 authoritative policy decisions are still in `docs/release-decisions.md`; this
@@ -20,7 +20,7 @@ file tracks the current implementation status.
 | Embedded/block formats | ready | Markdown, markup, Vue, Svelte, Astro, Apex, and TAP have native block handling where needed for upstream coverage. |
 | Built-in reporters | ready | `ai`, `console`, `consoleFull`, `csv`, `html`, `json`, `markdown`, `silent`, `sarif`, `threshold`, `xcode`, `xml`, and `badge`; file reporters are gated for clone and no-duplicate reports. |
 | Blame | ready | Native `git blame -w` data is populated and gated by `scripts/compat-blame.sh`. |
-| Native Rust API | ready | `jscpd`, `jscpd_with_exit_callback`, `Tokenizer`, `Detector`, `Statistic`, `MemoryStore`, `detect_clones`, `detect_clones_and_statistic`, `detect_clones_and_statistics`, `detect_source_files`, default options, argv option parsing, supported formats, and format lookup helpers expose the app, tokenizer, detector, statistics, and store core for path-based and in-memory integrations. See `docs/api-parity.md`. |
+| Native Rust API | ready | `jscpd`, `jscpd_with_exit_callback`, `Tokenizer`, `Detector`, `Statistic`, `MemoryStore`, `detect_clones`, `detect_clones_and_statistic`, `detect_clones_and_statistics`, `detect_source_files`, default options, argv option parsing, supported formats, and format lookup helpers expose the app, tokenizer, detector, statistics, and store core for path-based and in-memory integrations. See `docs/internal/api-parity.md`. |
 | Native server | partial | `jscpd-server` exposes `/`, `/api/health`, `/api/stats`, `/api/check`, `/api/recheck`, and `/mcp`; exact help text, stable CLI, HTTP success/error, and MCP contracts are gated; `/api/check` reuses prepared project token maps; exact upstream Streamable HTTP SDK behavior remains follow-up. |
 | Performance harness | ready | Local benchmark script and public benchmark suite with pinned output recording and speedup gates. |
 | Server benchmark harness | ready | `scripts/bench-server.sh` compares native and upstream `/api/check` latency on the same initialized project and snippet payload. Keep it advisory until real server usage needs a blocking gate. |
@@ -36,10 +36,10 @@ file tracks the current implementation status.
 | Token totals | diagnostic | Native token streams may differ from Prism. Keep report-visible clone coverage as the gate. |
 | HTML reporter polish | practical parity | Keep self-contained HTML stable. Do not chase pixel-perfect upstream parity for the current 0.x line. |
 | Terminal cosmetics | practical parity | Important messages are gated; exact wrapping/order remains lower priority. |
-| Upstream JavaScript API parity | follow-up | Native Rust helpers cover the practical app/tokenizer/detector/statistics/store concepts, including an embeddable argv runner and tokenizer map generation; exact JS package export shape is not implemented in the Rust crate. See `docs/api-parity.md`. |
+| Upstream JavaScript API parity | follow-up | Native Rust helpers cover the practical app/tokenizer/detector/statistics/store concepts, including an embeddable argv runner and tokenizer map generation; exact JS package export shape is not implemented in the Rust crate. See `docs/internal/api-parity.md`. |
 | Server snippet matching | optimized baseline | Native `/api/check` and MCP `check_duplication` are functional and reuse project token maps from the last scan; use `scripts/bench-server.sh` before adding a dedicated window index. |
 | Npm prebuilt binaries | ready | Platform-specific optional package metadata, runtime prebuilt resolution, prebuilt-only package checks, and GitHub Release publishing automation are wired for the current npm package. The main npm package is blocked if any configured platform package fails or is missing. See the [prebuilt binary distribution plan](prebuilt-binaries.md). |
-| Latest full publication gate | ready | GitHub Release `v0.1.9` passed the sharded `release-publish` workflow on commit `68eb0ba` in run `26866531012`, including the release-candidate gate, crates.io publication, npm prebuilt platform packages, main npm package publication, and npm registry provenance checks. Before each new publication, rerun `scripts/prepublish-check.sh` or the GitHub Release automation on the exact package contents being tagged. |
+| Latest full publication gate | ready | GitHub Release `v0.1.12` passed the sharded `release-publish` workflow on commit `d6b599be66202fea3766c08149090f57ff1a778` in run `26891744372`, including the release-candidate gate, crates.io publication, npm prebuilt platform packages, main npm package publication, and npm registry provenance checks. Before each new publication, rerun `scripts/prepublish-check.sh` or the GitHub Release automation on the exact package contents being tagged. |
 
 ## Later Scope
 
